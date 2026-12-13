@@ -1,0 +1,43 @@
+services:
+  db:
+    build:
+      context: ./db
+      dockerfile: Dockerfile
+    container_name: partmesh-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-partmesh}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-partmesh_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-partmesh_midc}
+    ports:
+      - "5432:5432"
+    volumes:
+      - partmesh_pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-partmesh} -d ${POSTGRES_DB:-partmesh_midc}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: partmesh-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-partmesh}:${POSTGRES_PASSWORD:-partmesh_dev}@db:5432/${POSTGRES_DB:-partmesh_midc}
+      EMBEDDING_MODEL: all-MiniLM-L6-v2
+      DEFAULT_SEARCH_RADIUS_KM: 15.0
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./backend:/app
+
+volumes:
+  partmesh_pgdata:

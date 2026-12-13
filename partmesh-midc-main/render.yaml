@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: partmesh-midc-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: EMBEDDING_MODEL
+        value: all-MiniLM-L6-v2
+      - key: DEFAULT_SEARCH_RADIUS_KM
+        value: "15.0"
+      - key: MATCH_THRESHOLD
+        value: "60.0"
+      - key: CORS_ORIGINS
+        value: "*"
