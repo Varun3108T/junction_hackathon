@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import "leaflet/dist/leaflet.css";
 import "./globals.css";
 import { PartMeshProvider } from "@/context/PartMeshContext";
 import { TopNav } from "@/components/TopNav";

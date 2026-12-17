@@ -165,10 +165,9 @@ export function TopNav() {
               </select>
             </div>
             {activeFacility.isVerified && (
-              <ShieldCheck
-                className="h-4 w-4 shrink-0 text-emerald-400"
-                title={`Verified: ${activeFacility.udyamOrGst}`}
-              />
+              <span title={`Verified: ${activeFacility.udyamOrGst}`}>
+                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
+              </span>
             )}
           </div>
 
