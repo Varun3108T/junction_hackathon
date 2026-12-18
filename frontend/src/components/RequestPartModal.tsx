@@ -48,10 +48,10 @@ export function RequestPartModal({
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
           <div>
             <h2 className="text-base font-bold text-slate-900">
-              Issue Emergency Part Requisition
+              Request Spare Part from {facility.name}
             </h2>
             <p className="text-xs text-slate-500">
-              From {activeFacility.name} → {facility.name} ({distanceKm} km / ~{etaMinutes} min)
+              Contact: {facility.contactPerson} • {distanceKm} km away (~{etaMinutes} min drive)
             </p>
           </div>
           <button
@@ -188,7 +188,7 @@ export function RequestPartModal({
               className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-sm hover:bg-amber-400"
             >
               <CheckCircle2 className="h-4 w-4" />
-              Confirm & Generate Voucher
+              Send Request & Get Gate-Pass
             </button>
           </div>
         </form>

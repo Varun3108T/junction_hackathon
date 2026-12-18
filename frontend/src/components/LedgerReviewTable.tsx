@@ -58,18 +58,18 @@ export function LedgerReviewTable({
       <div className="flex flex-col justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center">
         <div>
           <h2 className="text-sm font-bold text-slate-900">
-            Human-in-the-Loop Verification Table ({items.length} items)
+            Quick Check Before Sharing ({items.length} items)
           </h2>
           <p className="text-xs text-slate-600">
             {lowConfidenceCount > 0 ? (
               <span className="inline-flex items-center gap-1 font-semibold text-amber-700">
                 <AlertTriangle className="h-3.5 w-3.5" />
-                {lowConfidenceCount} low-confidence row(s) highlighted in yellow — verify before publishing.
+                {lowConfidenceCount} item(s) highlighted in yellow need a quick look before you share them.
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                All extracted specs verified. Ready to publish to {facilityName}.
+                Everything looks clear! Ready to share from {facilityName}.
               </span>
             )}
           </p>

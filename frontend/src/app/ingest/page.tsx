@@ -192,20 +192,20 @@ export default function IngestStockPage() {
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h1 className="text-lg font-bold text-slate-900">
-              Snap-to-Stock AI Ingestion
+              Add Spare Parts from Your Store
             </h1>
             <p className="mt-0.5 text-xs text-slate-600">
-              Publishing into{" "}
+              Adding stock for{" "}
               <strong className="text-slate-900">{activeFacility.name}</strong> (
-              {activeFacility.clusterZone}). Upload handwritten registers, messy Excel
-              sheets, or WhatsApp shorthand.
+              {activeFacility.clusterZone}). Snap a photo of your paper register, drop
+              any Excel sheet, or paste a quick WhatsApp list.
             </p>
           </div>
           <Link
             href="/"
             className="self-start rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:self-center"
           >
-            ← Back to SOS Search
+            ← Back to Part Search
           </Link>
         </div>
 

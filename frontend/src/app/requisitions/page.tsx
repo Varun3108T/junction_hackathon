@@ -82,12 +82,12 @@ export default function RequisitionsPage() {
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
               <h1 className="text-lg font-bold text-slate-900">
-                Peer Vouchers & Security Gate-Pass Handover
+                Pickups, Vouchers &amp; Gate-Pass Handover
               </h1>
               <p className="mt-0.5 text-xs text-slate-600">
-                Viewing as <strong>{activeFacility.name}</strong>. Approve incoming
-                requests to atomically reserve stock, or verify the 6-digit OTP at the
-                factory gate.
+                Logged in as <strong>{activeFacility.name}</strong>. Confirm incoming
+                requests to hold stock for a neighbour, or enter the 6-digit OTP when
+                their runner arrives at your gate.
               </p>
             </div>
 

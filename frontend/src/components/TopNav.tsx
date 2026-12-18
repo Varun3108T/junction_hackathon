@@ -34,11 +34,11 @@ export function TopNav() {
   } = usePartMesh();
 
   const navItems = [
-    { href: "/", label: "SOS Part Search", icon: Search },
-    { href: "/ingest", label: "Snap-to-Stock Ingest", icon: FileSpreadsheet },
+    { href: "/", label: "Find a Part", icon: Search },
+    { href: "/ingest", label: "Add Your Stock", icon: FileSpreadsheet },
     {
       href: "/requisitions",
-      label: "Vouchers & Gate-Pass",
+      label: "Pickups & Gate-Pass",
       icon: ClipboardCheck,
       badge: incomingPendingCount,
     },
@@ -153,7 +153,7 @@ export function TopNav() {
             <Building2 className="h-4 w-4 shrink-0 text-amber-400" />
             <div className="flex flex-col">
               <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                Active Facility (Demo Switcher)
+                Acting as (Switch Factory)
               </span>
               <select
                 aria-label="Switch Active Facility"
