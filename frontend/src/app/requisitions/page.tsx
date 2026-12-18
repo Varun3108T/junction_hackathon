@@ -216,6 +216,56 @@ export default function RequisitionsPage() {
                   </div>
                 </div>
 
+                {/* 3-Stage Lifecycle Stepper */}
+                {req.status !== "CANCELLED" && (
+                  <div className="mt-2.5 flex items-center gap-2 text-[11px]">
+                    <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                      <span className="h-2 w-2 rounded-full bg-emerald-600" />
+                      1. Requested
+                    </span>
+                    <div
+                      className={`h-0.5 flex-1 ${
+                        req.status === "APPROVED_RESERVED" || req.status === "PICKED_UP"
+                          ? "bg-emerald-500"
+                          : "bg-slate-200"
+                      }`}
+                    />
+                    <span
+                      className={`inline-flex items-center gap-1 font-semibold ${
+                        req.status === "APPROVED_RESERVED" || req.status === "PICKED_UP"
+                          ? "text-emerald-700"
+                          : "text-slate-400"
+                      }`}
+                    >
+                      <span
+                        className={`h-2 w-2 rounded-full ${
+                          req.status === "APPROVED_RESERVED" || req.status === "PICKED_UP"
+                            ? "bg-emerald-600"
+                            : "bg-slate-300"
+                        }`}
+                      />
+                      2. Stock Reserved
+                    </span>
+                    <div
+                      className={`h-0.5 flex-1 ${
+                        req.status === "PICKED_UP" ? "bg-emerald-500" : "bg-slate-200"
+                      }`}
+                    />
+                    <span
+                      className={`inline-flex items-center gap-1 font-semibold ${
+                        req.status === "PICKED_UP" ? "text-emerald-700" : "text-slate-400"
+                      }`}
+                    >
+                      <span
+                        className={`h-2 w-2 rounded-full ${
+                          req.status === "PICKED_UP" ? "bg-emerald-600" : "bg-slate-300"
+                        }`}
+                      />
+                      3. Gate-Pass Picked Up
+                    </span>
+                  </div>
+                )}
+
                 <div className="mt-3 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
                   <div className="space-y-1">
                     <h3 className="text-sm font-bold text-slate-900">

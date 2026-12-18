@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckCircle2, MapPin, MessageCircle, QrCode, ShieldCheck, X } from "lucide-react";
+import { useState } from "react";
+import { Check, CheckCircle2, Copy, MapPin, MessageCircle, Printer, QrCode, ShieldCheck, X } from "lucide-react";
 import { Facility, Requisition } from "@/lib/types";
 
 interface GatePassModalProps {
@@ -62,7 +63,19 @@ export function GatePassModal({
   supplier,
   onClose,
 }: GatePassModalProps) {
+  const [copied, setCopied] = useState(false);
+
   if (!requisition) return null;
+
+  const handleCopyOtp = async () => {
+    try {
+      await navigator.clipboard.writeText(requisition.gatePassOtp);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Ignore clipboard errors
+    }
+  };
 
   const mapsLink = supplier
     ? `https://www.google.com/maps/search/?api=1&query=${supplier.lat},${supplier.lng}`
@@ -101,8 +114,28 @@ export function GatePassModal({
               <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 6-Digit Handover OTP
               </div>
-              <div className="font-mono text-2xl font-extrabold tracking-widest text-slate-950">
-                {requisition.gatePassOtp}
+              <div className="flex items-center gap-2">
+                <div className="font-mono text-2xl font-extrabold tracking-widest text-slate-950">
+                  {requisition.gatePassOtp}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyOtp}
+                  title="Copy 6-digit OTP"
+                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-700 hover:bg-slate-100"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3 w-3 text-emerald-600" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3" />
+                      Copy
+                    </>
+                  )}
+                </button>
               </div>
               <div className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
                 <ShieldCheck className="h-3 w-3" />
@@ -158,14 +191,24 @@ export function GatePassModal({
             </a>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
-          >
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-            Done
-          </button>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50"
+            >
+              <Printer className="h-4 w-4" />
+              Print Pass
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
+            >
+              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+              Done
+            </button>
+          </div>
         </div>
       </div>
     </div>

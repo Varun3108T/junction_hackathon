@@ -75,14 +75,32 @@ export function LedgerReviewTable({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onPublish}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700"
-        >
-          <CheckCircle2 className="h-4 w-4" />
-          Publish {items.length} Parts to PartMesh
-        </button>
+        <div className="flex items-center gap-2">
+          {lowConfidenceCount > 0 && (
+            <button
+              type="button"
+              onClick={() =>
+                onChange(
+                  items.map((row) => ({
+                    ...row,
+                    ocr_confidence: Math.max(row.ocr_confidence, 0.92),
+                  }))
+                )
+              }
+              className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 text-xs font-bold text-amber-900 hover:bg-amber-100"
+            >
+              Mark All Reviewed
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onPublish}
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700"
+          >
+            <CheckCircle2 className="h-4 w-4" />
+            Publish {items.length} Parts to PartMesh
+          </button>
+        </div>
       </div>
 
       <div className="overflow-x-auto">

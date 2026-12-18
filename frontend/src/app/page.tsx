@@ -105,6 +105,52 @@ export default function EmergencySearchPage() {
         </Link>
       </div>
 
+      {/* Quick Mesh KPI Strip */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            Verified Facilities
+          </div>
+          <div className="mt-1 text-lg font-extrabold text-slate-900">
+            {facilities.length}{" "}
+            <span className="text-xs font-medium text-emerald-700">MIDC Nodes</span>
+          </div>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            Live Spares Indexed
+          </div>
+          <div className="mt-1 text-lg font-extrabold text-slate-900">
+            {inventory.reduce((acc, i) => acc + i.quantityAvailable, 0)}{" "}
+            <span className="text-xs font-medium text-slate-500">
+              ({inventory.length} SKUs)
+            </span>
+          </div>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            Closest Match
+          </div>
+          <div className="mt-1 text-lg font-extrabold text-amber-600">
+            {results.length > 0 ? `${results[0].distanceKm} km` : "—"}
+            <span className="ml-1 text-xs font-medium text-slate-500">
+              {results.length > 0 ? `(~${results[0].etaMinutes} min)` : ""}
+            </span>
+          </div>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            Spec Safety Guard
+          </div>
+          <div className="mt-1 text-lg font-extrabold text-emerald-700">
+            Active
+            <span className="ml-1.5 text-xs font-medium text-slate-500">
+              Blocks Mismatch
+            </span>
+          </div>
+        </div>
+      </div>
+
       {/* Voucher Created Toast */}
       {createdVoucher && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 shadow-sm">

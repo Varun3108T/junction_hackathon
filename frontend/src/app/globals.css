@@ -3,17 +3,27 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8fafc;
+  --background: #f1f5f9;
   --foreground: #0f172a;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
+  background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+  background-size: 20px 20px;
 }
 
 /* Ensure Leaflet map sits cleanly below modals */
 .leaflet-container {
   z-index: 10;
   font-family: inherit;
+}
+
+@media print {
+  header,
+  nav,
+  button {
+    display: none !important;
+  }
 }

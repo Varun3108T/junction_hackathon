@@ -48,9 +48,13 @@ export function TopNav() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800 bg-slate-950 text-white shadow-md">
       {/* Live Nagpur Impact Ticker */}
-      <div className="border-b border-slate-800/80 bg-slate-900/90 px-4 py-1.5 text-xs">
+      <div className="border-b border-slate-800/80 bg-gradient-to-r from-slate-900 via-slate-900 to-slate-950 px-4 py-1.5 text-xs">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-amber-400">
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
             <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
             <span className="font-medium">
               Nagpur Industrial Mesh Live: MIDC Hingna • Butibori • MIHAN SEZ • Uppalwadi
@@ -60,12 +64,12 @@ export function TopNav() {
             <span className="flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5 text-emerald-400" />
               Downtime Saved:{" "}
-              <strong className="text-emerald-400">{totalHoursSaved} hrs</strong>
+              <strong className="font-mono text-emerald-400">{totalHoursSaved} hrs</strong>
             </span>
             <span className="hidden sm:inline text-slate-600">|</span>
             <span className="hidden sm:inline">
               Production Loss Prevented:{" "}
-              <strong className="text-emerald-400">
+              <strong className="font-mono text-emerald-400">
                 {formatInrLakhs(totalLossPreventedInr)}
               </strong>
             </span>

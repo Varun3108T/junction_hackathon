@@ -71,13 +71,22 @@ export function PartResultCard({
     `Hi ${facility.contactPerson}, we have an urgent line-down requirement for "${item.canonicalName}" listed on PartMesh Nagpur. Is ${item.quantityAvailable} pc available for immediate pickup?`
   )}`;
 
+  const leftAccent =
+    matchTier === "EXACT_SPEC"
+      ? "border-l-4 border-l-emerald-500"
+      : matchTier === "COMPATIBLE_SUBSTITUTE"
+      ? "border-l-4 border-l-amber-500"
+      : "border-l-4 border-l-sky-500";
+
+  const specEntries = Object.entries(item.specsJson || {}).slice(0, 4);
+
   return (
     <div
       onClick={onSelect}
-      className={`cursor-pointer rounded-xl border bg-white p-4 transition-all ${
+      className={`cursor-pointer rounded-xl border bg-white p-4 transition-all ${leftAccent} ${
         isSelected
           ? "border-amber-500 ring-2 ring-amber-500/20 shadow-md"
-          : "border-slate-200 hover:border-slate-300 shadow-sm"
+          : "border-slate-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md shadow-sm"
       }`}
     >
       {/* Top Badges Row */}
@@ -102,11 +111,23 @@ export function PartResultCard({
 
       {/* Part Title & Raw Entry Transparency */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <h3 className="text-base font-bold text-slate-900">{item.canonicalName}</h3>
           <p className="font-mono text-xs text-slate-500">
             Raw Record ({item.sourceChannel.replace("_", " ")}): &ldquo;{item.rawEntryText}&rdquo;
           </p>
+          {specEntries.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-0.5">
+              {specEntries.map(([key, val]) => (
+                <span
+                  key={key}
+                  className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-700"
+                >
+                  {key.replace(/_/g, " ")}: <strong>{String(val)}</strong>
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="shrink-0 text-left sm:text-right">

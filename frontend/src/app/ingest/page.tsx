@@ -209,6 +209,50 @@ export default function IngestStockPage() {
           </Link>
         </div>
 
+        {/* 3-Step Pipeline Indicator */}
+        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
+          <span className="inline-flex items-center gap-1.5 font-bold text-slate-900">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-900 text-[10px] text-white">
+              1
+            </span>
+            Select Source
+          </span>
+          <span className="text-slate-400">→</span>
+          <span
+            className={`inline-flex items-center gap-1.5 font-bold ${
+              stagedItems.length > 0 ? "text-amber-700" : "text-slate-500"
+            }`}
+          >
+            <span
+              className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] ${
+                stagedItems.length > 0
+                  ? "bg-amber-500 text-slate-950"
+                  : "bg-slate-200 text-slate-600"
+              }`}
+            >
+              2
+            </span>
+            Verify Low-Confidence Cells
+          </span>
+          <span className="text-slate-400">→</span>
+          <span
+            className={`inline-flex items-center gap-1.5 font-bold ${
+              publishedCount !== null ? "text-emerald-700" : "text-slate-500"
+            }`}
+          >
+            <span
+              className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] ${
+                publishedCount !== null
+                  ? "bg-emerald-600 text-white"
+                  : "bg-slate-200 text-slate-600"
+              }`}
+            >
+              3
+            </span>
+            Publish Live to Mesh
+          </span>
+        </div>
+
         {/* 3 Ingestion Tabs */}
         <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
           <button
