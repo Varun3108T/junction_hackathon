@@ -3,15 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --background: #f1f5f9;
+  --background: #f8fafc;
   --foreground: #0f172a;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
-  background-size: 20px 20px;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Ensure Leaflet map sits cleanly below modals */

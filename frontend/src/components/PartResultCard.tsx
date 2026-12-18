@@ -112,26 +112,32 @@ export function PartResultCard({
       {/* Part Title & Raw Entry Transparency */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div className="space-y-1.5">
-          <h3 className="text-base font-bold text-slate-900">{item.canonicalName}</h3>
-          <p className="font-mono text-xs text-slate-500">
-            Raw Record ({item.sourceChannel.replace("_", " ")}): &ldquo;{item.rawEntryText}&rdquo;
-          </p>
+          <h3 className="text-[15px] font-bold tracking-tight text-slate-900">
+            {item.canonicalName}
+          </h3>
+          <div className="inline-block rounded-md border border-slate-200/80 bg-slate-50 px-2 py-1 font-mono text-[11px] text-slate-600">
+            <span className="font-semibold text-slate-500">
+              {item.sourceChannel.replace("_", " ")}:
+            </span>{" "}
+            &ldquo;{item.rawEntryText}&rdquo;
+          </div>
           {specEntries.length > 0 && (
             <div className="flex flex-wrap gap-1.5 pt-0.5">
               {specEntries.map(([key, val]) => (
                 <span
                   key={key}
-                  className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-700"
+                  className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[10px] font-medium text-slate-600"
                 >
-                  {key.replace(/_/g, " ")}: <strong>{String(val)}</strong>
+                  {key.replace(/_/g, " ")}:{" "}
+                  <strong className="text-slate-900">{String(val)}</strong>
                 </span>
               ))}
             </div>
           )}
         </div>
 
-        <div className="shrink-0 text-left sm:text-right">
-          <div className="text-lg font-extrabold text-slate-900">
+        <div className="shrink-0 text-left sm:text-right tabular-nums">
+          <div className="text-xl font-bold tracking-tight text-slate-900">
             ₹{item.unitPriceInr?.toLocaleString("en-IN") ?? "On Request"}
           </div>
           <div className="text-xs font-semibold text-emerald-700">

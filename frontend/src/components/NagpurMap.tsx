@@ -152,9 +152,9 @@ export default function NagpurMap({
   }, [callerFacility, results, maxRadiusKm, selectedItemId, onSelectResult]);
 
   return (
-    <div className="relative h-[420px] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm lg:h-[560px]">
+    <div className="relative h-[420px] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-sm lg:h-[560px]">
       <div ref={containerRef} className="h-full w-full" />
-      <div className="pointer-events-none absolute right-3 top-3 z-20 rounded-lg border border-slate-200 bg-slate-950/90 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm backdrop-blur">
+      <div className="pointer-events-none absolute right-3 top-3 z-20 rounded-lg border border-slate-700/60 bg-slate-950/90 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm backdrop-blur tabular-nums">
         {results.length} active pin{results.length === 1 ? "" : "s"} • {maxRadiusKm} km radius
       </div>
       <div className="pointer-events-none absolute bottom-3 left-3 z-20 flex flex-wrap gap-2 rounded-lg border border-slate-200 bg-white/95 px-3 py-2 text-[11px] font-medium text-slate-700 shadow-sm backdrop-blur">

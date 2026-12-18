@@ -118,16 +118,16 @@ export default function RequisitionsPage() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-center rounded-2xl border border-emerald-200 bg-emerald-950 p-5 text-white shadow-sm lg:col-span-4">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-300">
+        <div className="flex flex-col justify-center rounded-2xl border border-emerald-800/40 bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 p-5 text-white shadow-sm lg:col-span-4">
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
             <Clock className="h-4 w-4" />
             Live Nagpur Impact
           </div>
-          <div className="mt-1.5 flex items-baseline gap-3">
-            <span className="text-2xl font-extrabold text-white">
+          <div className="mt-2 flex items-baseline gap-3 tabular-nums">
+            <span className="text-3xl font-bold tracking-tight text-white">
               {totalHoursSaved} hrs
             </span>
-            <span className="text-sm font-bold text-emerald-400">
+            <span className="text-sm font-semibold text-emerald-400">
               ₹{(totalLossPreventedInr / 100000).toFixed(2)}L Saved
             </span>
           </div>

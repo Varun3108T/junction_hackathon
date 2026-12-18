@@ -107,44 +107,55 @@ export default function EmergencySearchPage() {
 
       {/* Quick Mesh KPI Strip */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-            Verified Facilities
+        <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              Verified Facilities
+            </span>
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
           </div>
-          <div className="mt-1 text-lg font-extrabold text-slate-900">
-            {facilities.length}{" "}
+          <div className="mt-1.5 flex items-baseline gap-1.5 tabular-nums">
+            <span className="text-2xl font-bold tracking-tight text-slate-900">
+              {facilities.length}
+            </span>
             <span className="text-xs font-medium text-emerald-700">MIDC Nodes</span>
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+        <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-sm">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             Live Spares Indexed
           </div>
-          <div className="mt-1 text-lg font-extrabold text-slate-900">
-            {inventory.reduce((acc, i) => acc + i.quantityAvailable, 0)}{" "}
+          <div className="mt-1.5 flex items-baseline gap-1.5 tabular-nums">
+            <span className="text-2xl font-bold tracking-tight text-slate-900">
+              {inventory.reduce((acc, i) => acc + i.quantityAvailable, 0)}
+            </span>
             <span className="text-xs font-medium text-slate-500">
-              ({inventory.length} SKUs)
+              across {inventory.length} SKUs
             </span>
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+        <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-sm">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             Closest Match
           </div>
-          <div className="mt-1 text-lg font-extrabold text-amber-600">
-            {results.length > 0 ? `${results[0].distanceKm} km` : "—"}
-            <span className="ml-1 text-xs font-medium text-slate-500">
-              {results.length > 0 ? `(~${results[0].etaMinutes} min)` : ""}
+          <div className="mt-1.5 flex items-baseline gap-1.5 tabular-nums">
+            <span className="text-2xl font-bold tracking-tight text-amber-600">
+              {results.length > 0 ? `${results[0].distanceKm} km` : "—"}
+            </span>
+            <span className="text-xs font-medium text-slate-500">
+              {results.length > 0 ? `~${results[0].etaMinutes} min` : "No match"}
             </span>
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+        <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-sm">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             Spec Safety Guard
           </div>
-          <div className="mt-1 text-lg font-extrabold text-emerald-700">
-            Active
-            <span className="ml-1.5 text-xs font-medium text-slate-500">
+          <div className="mt-1.5 flex items-baseline gap-1.5">
+            <span className="text-2xl font-bold tracking-tight text-emerald-700">
+              Active
+            </span>
+            <span className="text-xs font-medium text-slate-500">
               Blocks Mismatch
             </span>
           </div>
