@@ -6,6 +6,7 @@ import * as XLSX from "xlsx";
 import {
   Camera,
   CheckCircle2,
+  Download,
   FileSpreadsheet,
   Loader2,
   MessageSquareText,
@@ -171,6 +172,18 @@ export default function IngestStockPage() {
         condition: "SURPLUS_UNUSED",
       },
     ]);
+  };
+
+  const handleDownloadSampleExcel = () => {
+    const rows = [
+      { Particulars: "SKF 6205-ZZ Bearing", "Balance Qty": 4, Rate: 425 },
+      { Particulars: "Fenner V-Belt SPA1250", "Balance Qty": 3, Rate: 340 },
+      { Particulars: "Prox Sensor M18 24V", "Balance Qty": 2, Rate: 1300 },
+    ];
+    const sheet = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, sheet, "StoreStock");
+    XLSX.writeFile(wb, "partmesh-nagpur-sample-stock.xlsx");
   };
 
   const handleParseShorthand = () => {
@@ -440,13 +453,23 @@ export default function IngestStockPage() {
                 &ldquo;Particulars&rdquo;, &ldquo;Maal&rdquo;, or &ldquo;Balance Qty&rdquo;.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={handleLoadSampleExcel}
-              className="self-start rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100"
-            >
-              Load Sample Messy Excel Rows
-            </button>
+            <div className="flex flex-wrap items-center gap-2 self-start">
+              <button
+                type="button"
+                onClick={handleDownloadSampleExcel}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Download Sample .xlsx
+              </button>
+              <button
+                type="button"
+                onClick={handleLoadSampleExcel}
+                className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100"
+              >
+                Load Sample Messy Excel Rows
+              </button>
+            </div>
           </div>
 
           <label className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-8 text-center transition hover:border-emerald-500 hover:bg-emerald-50/30">

@@ -330,7 +330,7 @@ export default function RequisitionsPage() {
                     )}
 
                     {isSupplier && req.status === "APPROVED_RESERVED" && (
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <div className="relative">
                           <KeyRound className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                           <input
@@ -347,6 +347,18 @@ export default function RequisitionsPage() {
                             className="w-36 rounded-lg border border-slate-300 py-1.5 pl-8 pr-2 font-mono text-xs font-bold outline-none focus:border-amber-500"
                           />
                         </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOtpInputs((prev) => ({
+                              ...prev,
+                              [req.id]: req.gatePassOtp,
+                            }))
+                          }
+                          className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-100"
+                        >
+                          Fill OTP
+                        </button>
                         <button
                           type="button"
                           onClick={() => handleVerifyOtp(req.id)}

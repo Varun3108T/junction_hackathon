@@ -6,11 +6,13 @@ import { useMemo, useState } from "react";
 import {
   AlertOctagon,
   ArrowRight,
+  ArrowUpDown,
   CheckCircle2,
   MapPin,
   Search,
   ShieldAlert,
   SlidersHorizontal,
+  X,
 } from "lucide-react";
 import { usePartMesh } from "@/context/PartMeshContext";
 import { extractPartCodes } from "@/lib/part-normalizer";
@@ -51,6 +53,8 @@ export default function EmergencySearchPage() {
   const [query, setQuery] = useState("6205 bearing");
   const [maxRadiusKm, setMaxRadiusKm] = useState<number>(35);
   const [categoryFilter, setCategoryFilter] = useState<PartCategory | "ALL">("ALL");
+  const [borrowableOnly, setBorrowableOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<"BEST_MATCH" | "NEAREST" | "LOWEST_PRICE">("BEST_MATCH");
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [modalTarget, setModalTarget] = useState<SearchResultItem | null>(null);
   const [createdVoucher, setCreatedVoucher] = useState<string | null>(null);
@@ -60,16 +64,27 @@ export default function EmergencySearchPage() {
     [query]
   );
 
-  const results = useMemo(
-    () =>
-      runHybridPartSearch(inventory, facilities, {
-        query,
-        callerFacility: activeFacility,
-        maxRadiusKm,
-        categoryFilter,
-      }),
-    [inventory, facilities, query, activeFacility, maxRadiusKm, categoryFilter]
-  );
+  const results = useMemo(() => {
+    const base = runHybridPartSearch(inventory, facilities, {
+      query,
+      callerFacility: activeFacility,
+      maxRadiusKm,
+      categoryFilter,
+    });
+    const filtered = borrowableOnly
+      ? base.filter((r) => r.item.exchangeMode !== "SELL_ONLY")
+      : base;
+
+    if (sortBy === "NEAREST") {
+      return [...filtered].sort((a, b) => a.distanceKm - b.distanceKm);
+    }
+    if (sortBy === "LOWEST_PRICE") {
+      return [...filtered].sort(
+        (a, b) => (a.item.unitPriceInr ?? 999999) - (b.item.unitPriceInr ?? 999999)
+      );
+    }
+    return filtered;
+  }, [inventory, facilities, query, activeFacility, maxRadiusKm, categoryFilter, borrowableOnly, sortBy]);
 
   return (
     <div className="space-y-5">
@@ -190,8 +205,18 @@ export default function EmergencySearchPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder='Search by code or description (e.g. "6205 bearing", "M18 PNP sensor", "SPA 1250")'
-              className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none focus:border-amber-500 focus:bg-white focus:ring-2 focus:ring-amber-500/20"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-9 text-sm font-medium text-slate-900 outline-none focus:border-amber-500 focus:bg-white focus:ring-2 focus:ring-amber-500/20"
             />
+            {query && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setQuery("")}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -227,6 +252,34 @@ export default function EmergencySearchPage() {
                 ))}
               </select>
             </div>
+
+            <div className="flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700">
+              <ArrowUpDown className="h-3.5 w-3.5 text-slate-500" />
+              <select
+                aria-label="Sort Results"
+                value={sortBy}
+                onChange={(e) =>
+                  setSortBy(e.target.value as "BEST_MATCH" | "NEAREST" | "LOWEST_PRICE")
+                }
+                className="bg-transparent font-bold text-slate-900 outline-none cursor-pointer"
+              >
+                <option value="BEST_MATCH">Best Match</option>
+                <option value="NEAREST">Nearest First</option>
+                <option value="LOWEST_PRICE">Lowest Price</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setBorrowableOnly((v) => !v)}
+              className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                borrowableOnly
+                  ? "border-amber-500 bg-amber-50 text-amber-900"
+                  : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+              }`}
+            >
+              Borrowable Only
+            </button>
           </div>
         </div>
 
